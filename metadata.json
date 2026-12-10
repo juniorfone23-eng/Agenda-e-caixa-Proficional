@@ -1,0 +1,6 @@
+{
+  "name": "Agenda Caixa",
+  "description": "Gestão completa de agendamentos, clientes, serviços, equipe e fluxo de caixa sincronizada em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

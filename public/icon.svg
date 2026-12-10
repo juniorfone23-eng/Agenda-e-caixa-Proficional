@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0F172A"/>
+  <rect x="32" y="32" width="448" height="448" rx="88" stroke="#1E293B" stroke-width="4"/>
+  <!-- Calendar body -->
+  <rect x="96" y="128" width="256" height="240" rx="28" fill="#F8FAFC"/>
+  <path d="M96 156C96 140.536 108.536 128 124 128H324C339.464 128 352 140.536 352 156V196H96V156Z" fill="#10B981"/>
+  <rect x="152" y="100" width="24" height="52" rx="12" fill="#34D399"/>
+  <rect x="272" y="100" width="24" height="52" rx="12" fill="#34D399"/>
+  <!-- Calendar lines -->
+  <rect x="136" y="232" width="64" height="20" rx="10" fill="#CBD5E1"/>
+  <rect x="220" y="232" width="92" height="20" rx="10" fill="#CBD5E1"/>
+  <rect x="136" y="276" width="112" height="20" rx="10" fill="#CBD5E1"/>
+  <rect x="136" y="320" width="76" height="20" rx="10" fill="#CBD5E1"/>
+  <!-- Cash / Coin badge -->
+  <circle cx="352" cy="340" r="88" fill="#0F172A"/>
+  <circle cx="352" cy="340" r="76" fill="#10B981"/>
+  <path d="M352 296V384M376 318C376 306.954 365.255 298 352 298C338.745 298 328 306.954 328 318C328 329.046 338.745 338 352 338C365.255 338 376 346.954 376 358C376 369.046 365.255 378 352 378C338.745 378 328 369.046 328 358" stroke="#0F172A" stroke-width="16" stroke-linecap="round"/>
+</svg>

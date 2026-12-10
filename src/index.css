@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #120F0E;
+  --bg-canvas-end: #181412;
+  --bg-surface: #1E1916;
+  --bg-surface-elevated: #251E1B;
+  --border-copper: #5C3D2E;
+  --copper-primary: #D88C63;
+  --copper-deep: #C97A52;
+  --copper-glow: #F3C3A3;
+  --bronze-secondary: #B87350;
+  --bronze-muted: #8C583E;
+  --text-ivory: #F8F5F2;
+  --text-warm-gray: #B5A89F;
+  --accent-primary: #D88C63;
+  --accent-primary-hover: #C97A52;
+  --accent-soft: rgba(216, 140, 99, 0.14);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: #120F0E;
+  color: #F8F5F2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, #1F1815 0%, #120F0E 55%, #181412 100%);
+  color: #F8F5F2;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.copper-card {
+  background: linear-gradient(180deg, rgba(38, 30, 26, 0.92) 0%, rgba(30, 25, 22, 0.98) 100%);
+  border: 1px solid rgba(92, 61, 46, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 195, 163, 0.12),
+    0 8px 24px -12px rgba(0, 0, 0, 0.65);
+}
+
+.copper-btn-primary {
+  background: linear-gradient(135deg, #D88C63 0%, #C97A52 100%);
+  color: #120F0E;
+  box-shadow:
+    inset 0 1px 0 rgba(243, 195, 163, 0.5),
+    0 6px 18px -6px rgba(216, 140, 99, 0.45);
+}
+
+.copper-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .copper-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+}

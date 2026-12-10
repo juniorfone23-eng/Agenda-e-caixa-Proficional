@@ -1,0 +1,191 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalNumber(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is number);
+    }
+
+    function isOptionalBool(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is bool);
+    }
+
+    function isValidProfile(data) {
+      return isOptionalString(data, 'title', 120)
+        && isOptionalString(data, 'slogan', 240)
+        && isOptionalString(data, 'themeKey', 40)
+        && isOptionalString(data, 'accentKey', 40)
+        && isOptionalString(data, 'logoEmoji', 24)
+        && isOptionalString(data, 'logoPhotoBase64', 500000)
+        && isOptionalString(data, 'coverPhotoBase64', 950000)
+        && isOptionalNumber(data, 'reminderMinutes')
+        && isOptionalString(data, 'workStartTime', 10)
+        && isOptionalString(data, 'workEndTime', 10)
+        && isOptionalString(data, 'breakStartTime', 10)
+        && isOptionalString(data, 'breakEndTime', 10)
+        && isOptionalNumber(data, 'slotIntervalMinutes')
+        && (!( 'closedWeekdays' in data ) || data.closedWeekdays == null || (data.closedWeekdays is list && data.closedWeekdays.size() <= 7))
+        && isOptionalString(data, 'address', 240)
+        && isOptionalString(data, 'pixKey', 140)
+        && isOptionalString(data, 'cancellationPolicy', 240)
+        && isOptionalNumber(data, 'monthlyGoal')
+        && isOptionalNumber(data, 'returnCycleDays');
+    }
+
+    function isValidProfessional(data) {
+      return ('name' in data) && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && isOptionalString(data, 'specialty', 120)
+        && isOptionalNumber(data, 'commissionPercent')
+        && isOptionalString(data, 'colorKey', 40)
+        && isOptionalBool(data, 'active');
+    }
+
+    function isValidScheduleBlock(data) {
+      return ('dateIso' in data) && data.dateIso is string && data.dateIso.size() > 0 && data.dateIso.size() <= 20
+        && isOptionalBool(data, 'allDay')
+        && isOptionalString(data, 'startTime', 10)
+        && isOptionalString(data, 'endTime', 10)
+        && isOptionalString(data, 'reason', 200);
+    }
+
+    function isValidClient(data) {
+      return ('name' in data) && data.name is string && data.name.size() > 0 && data.name.size() <= 140
+        && isOptionalString(data, 'whatsapp', 40)
+        && isOptionalString(data, 'birthday', 20)
+        && isOptionalString(data, 'notes', 1000)
+        && isOptionalBool(data, 'vip')
+        && isOptionalString(data, 'nailShape', 60)
+        && isOptionalString(data, 'favoriteColors', 160)
+        && isOptionalString(data, 'allergies', 200)
+        && isOptionalNumber(data, 'packageCredits')
+        && isOptionalString(data, 'packageLabel', 120)
+        && isOptionalNumber(data, 'loyaltyCount');
+    }
+
+    function isValidService(data) {
+      return ('name' in data) && data.name is string && data.name.size() > 0 && data.name.size() <= 140
+        && ('price' in data) && data.price is number && data.price >= 0
+        && isOptionalNumber(data, 'durationMinutes')
+        && isOptionalString(data, 'category', 80);
+    }
+
+    function isValidAppointment(data) {
+      return ('dateIso' in data) && data.dateIso is string && data.dateIso.size() > 0 && data.dateIso.size() <= 20
+        && ('timeStr' in data) && data.timeStr is string && data.timeStr.size() > 0 && data.timeStr.size() <= 10
+        && isOptionalNumber(data, 'durationMinutes')
+        && isOptionalString(data, 'clientId', 128)
+        && isOptionalString(data, 'clientName', 140)
+        && isOptionalString(data, 'clientWhatsapp', 40)
+        && isOptionalString(data, 'serviceId', 128)
+        && (!( 'serviceIds' in data ) || data.serviceIds == null || (data.serviceIds is list && data.serviceIds.size() <= 50))
+        && isOptionalString(data, 'serviceName', 300)
+        && isOptionalString(data, 'professionalId', 128)
+        && isOptionalString(data, 'professionalName', 120)
+        && isOptionalNumber(data, 'price')
+        && isOptionalString(data, 'status', 40)
+        && isOptionalString(data, 'paymentMethod', 60)
+        && isOptionalBool(data, 'reminded')
+        && isOptionalString(data, 'notes', 1000)
+        && isOptionalNumber(data, 'depositAmount')
+        && isOptionalBool(data, 'paymentPending')
+        && isOptionalBool(data, 'usedPackageCredit');
+    }
+
+    function isValidCashEntry(data) {
+      return ('type' in data) && data.type is string && data.type.size() > 0 && data.type.size() <= 30
+        && ('amount' in data) && data.amount is number && data.amount >= 0
+        && ('dateIso' in data) && data.dateIso is string && data.dateIso.size() > 0 && data.dateIso.size() <= 20
+        && isOptionalString(data, 'description', 240)
+        && isOptionalString(data, 'paymentMethod', 60)
+        && isOptionalString(data, 'category', 80)
+        && isOptionalString(data, 'appointmentId', 128)
+        && isOptionalString(data, 'professionalId', 128)
+        && isOptionalString(data, 'professionalName', 120)
+        && isOptionalNumber(data, 'commissionAmount');
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create, update: if isOwner(userId) && isValidId(userId);
+      allow delete: if false;
+
+      match /profile/{profileId} {
+        allow get: if isOwner(userId) && isValidId(profileId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(profileId) && isValidProfile(incoming());
+        allow delete: if isOwner(userId) && isValidId(profileId);
+      }
+
+      match /professionals/{professionalId} {
+        allow get: if isOwner(userId) && isValidId(professionalId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(professionalId) && isValidProfessional(incoming());
+        allow delete: if isOwner(userId) && isValidId(professionalId);
+      }
+
+      match /scheduleBlocks/{blockId} {
+        allow get: if isOwner(userId) && isValidId(blockId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(blockId) && isValidScheduleBlock(incoming());
+        allow delete: if isOwner(userId) && isValidId(blockId);
+      }
+
+      match /clients/{clientId} {
+        allow get: if isOwner(userId) && isValidId(clientId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(clientId) && isValidClient(incoming());
+        allow delete: if isOwner(userId) && isValidId(clientId);
+      }
+
+      match /services/{serviceId} {
+        allow get: if isOwner(userId) && isValidId(serviceId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(serviceId) && isValidService(incoming());
+        allow delete: if isOwner(userId) && isValidId(serviceId);
+      }
+
+      match /appointments/{appointmentId} {
+        allow get: if isOwner(userId) && isValidId(appointmentId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(appointmentId) && isValidAppointment(incoming());
+        allow delete: if isOwner(userId) && isValidId(appointmentId);
+      }
+
+      match /cashEntries/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(entryId) && isValidCashEntry(incoming());
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+    }
+  }
+}

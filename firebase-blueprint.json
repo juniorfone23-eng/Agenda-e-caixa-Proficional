@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Studio branding, theme, cover photo, business policies, goals, and operating schedule settings.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "slogan": { "type": "string", "maxLength": 240 },
+        "themeKey": { "type": "string", "maxLength": 40 },
+        "accentKey": { "type": "string", "maxLength": 40 },
+        "logoEmoji": { "type": "string", "maxLength": 24 },
+        "logoPhotoBase64": { "type": "string", "maxLength": 500000 },
+        "coverPhotoBase64": { "type": "string", "maxLength": 950000 },
+        "reminderMinutes": { "type": "number" },
+        "workStartTime": { "type": "string", "maxLength": 10 },
+        "workEndTime": { "type": "string", "maxLength": 10 },
+        "breakStartTime": { "type": "string", "maxLength": 10 },
+        "breakEndTime": { "type": "string", "maxLength": 10 },
+        "slotIntervalMinutes": { "type": "number" },
+        "closedWeekdays": { "type": "array" },
+        "address": { "type": "string", "maxLength": 240 },
+        "pixKey": { "type": "string", "maxLength": 140 },
+        "cancellationPolicy": { "type": "string", "maxLength": 240 },
+        "monthlyGoal": { "type": "number" },
+        "returnCycleDays": { "type": "number" }
+      }
+    },
+    "Professional": {
+      "title": "Professional",
+      "description": "Team member profile and commission settings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "commissionPercent": { "type": "number" },
+        "colorKey": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name"]
+    },
+    "ScheduleBlock": {
+      "title": "ScheduleBlock",
+      "description": "Blocked time slot or day off.",
+      "type": "object",
+      "properties": {
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "allDay": { "type": "boolean" },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "reason": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["dateIso"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Beauty client contact, preferences, allergies, package credits, loyalty count, birthday, VIP flag, and notes.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "birthday": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "vip": { "type": "boolean" },
+        "nailShape": { "type": "string", "maxLength": 60 },
+        "favoriteColors": { "type": "string", "maxLength": 160 },
+        "allergies": { "type": "string", "maxLength": 200 },
+        "packageCredits": { "type": "number" },
+        "packageLabel": { "type": "string", "maxLength": 120 },
+        "loyaltyCount": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Service catalog item with price, duration, and category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "price": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["name", "price"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled service appointment linked to client, services, deposit/pending status, and professional.",
+      "type": "object",
+      "properties": {
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "timeStr": { "type": "string", "maxLength": 10 },
+        "durationMinutes": { "type": "number" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "clientWhatsapp": { "type": "string", "maxLength": 40 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceIds": { "type": "array" },
+        "serviceName": { "type": "string", "maxLength": 300 },
+        "professionalId": { "type": "string", "maxLength": 128 },
+        "professionalName": { "type": "string", "maxLength": 120 },
+        "price": { "type": "number" },
+        "status": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "reminded": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "depositAmount": { "type": "number" },
+        "paymentPending": { "type": "boolean" },
+        "usedPackageCredit": { "type": "boolean" }
+      },
+      "required": ["dateIso", "timeStr", "clientName"]
+    },
+    "CashEntry": {
+      "title": "CashEntry",
+      "description": "Financial cash flow entry (income or expense) with category, optional appointment, and commission link.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 240 },
+        "amount": { "type": "number" },
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 80 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "professionalId": { "type": "string", "maxLength": 128 },
+        "professionalName": { "type": "string", "maxLength": 120 },
+        "commissionAmount": { "type": "number" }
+      },
+      "required": ["type", "amount", "dateIso"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Studio profile configuration document(s) for the authenticated user."
+    },
+    "/users/{userId}/professionals/{professionalId}": {
+      "schema": { "$ref": "#/entities/Professional" },
+      "description": "Team professionals belonging to the user."
+    },
+    "/users/{userId}/scheduleBlocks/{blockId}": {
+      "schema": { "$ref": "#/entities/ScheduleBlock" },
+      "description": "Schedule blocks and days off belonging to the user."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Client directory belonging to the user."
+    },
+    "/users/{userId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Service catalog belonging to the user."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Scheduled appointments belonging to the user."
+    },
+    "/users/{userId}/cashEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CashEntry" },
+      "description": "Cash register entries belonging to the user."
+    }
+  }
+}
